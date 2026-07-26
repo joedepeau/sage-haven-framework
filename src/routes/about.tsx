@@ -204,7 +204,7 @@ function AboutPage() {
               </ul>
               <div className="mt-auto pt-8">
                 <p className="font-display text-2xl font-medium text-navy">
-                  Investment: £400
+                  Investment: £320
                 </p>
                 <div className="mt-8">
                   <Link to="/apply">
