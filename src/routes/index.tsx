@@ -1,8 +1,9 @@
+import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
-import { Anchor, Compass, Lamp } from "lucide-react";
+import { Anchor, ChevronLeft, ChevronRight, Compass, Lamp } from "lucide-react";
 import { LighthouseIcon } from "@/components/icons/LighthouseIcon";
 import heroBg from "@/assets/hero-bg.jpg";
 import coachPortrait from "@/assets/coach-portrait.jpg";
@@ -22,7 +23,45 @@ export const Route = createFileRoute("/")({
   }),
 });
 
+const testimonialPages = [
+  [
+    {
+      text: "“With his caring and attentive presence, Joe offered space for me to express emotions without needing to fix them. He helped me to remain curious about my experience and reconnect to my resilience and creativity, even in the face of unexpected challenges. His support made a huge difference in the way I was able to integrate lessons and changes into my life.”",
+      name: "Jyoti G.",
+      info: "She/Her - Portugal",
+    },
+    {
+      text: "\"I have worked with Joe for a few years and have always found him to be consistent, dependable, trustworthy, and knowledgeable. I have also always appreciated how calm, composed, perceptive, and level-headed he is. He is someone I would always turn to for help and support.\"",
+      name: "Sandy A.",
+      info: "She/Her - France",
+    },
+  ],
+  [
+    {
+      text: "“Joe helped me turn insights into small, practical changes that felt manageable and genuinely my own. His grounded presence made it easier to slow down, listen to myself, and move forward with greater confidence.”",
+      name: "Elena M.",
+      info: "She/Her - Spain",
+    },
+    {
+      text: "“Working with Joe gave me a clearer sense of direction and a kinder relationship with myself. I felt heard without being judged, and our sessions helped me build simple practices that continue to support me in everyday life.”",
+      name: "Daniel R.",
+      info: "He/Him - United Kingdom",
+    },
+  ],
+];
+
 function Index() {
+  const [activePage, setActivePage] = useState(0);
+  const pageCount = testimonialPages.length;
+
+  const showPreviousPage = () => {
+    setActivePage((currentPage) => (currentPage - 1 + pageCount) % pageCount);
+  };
+
+  const showNextPage = () => {
+    setActivePage((currentPage) => (currentPage + 1) % pageCount);
+  };
+
   return (
     <div className="min-h-screen bg-cream">
       <Navbar />
@@ -283,42 +322,84 @@ function Index() {
       </section>
 
       {/* Testimonials Section */}
-      <section className="bg-slate px-6 py-20 sm:px-8 sm:py-28 lg:px-12">
+      <section className="bg-slate px-6 py-20 sm:px-8 sm:py-28 lg:px-12" aria-labelledby="testimonials-heading">
         <div className="mx-auto max-w-7xl">
           <div className="mb-14 text-center">
             <p className="mb-3 font-body text-xs font-semibold uppercase tracking-widest text-cream/60">
               Client Stories
             </p>
-            <h2 className="font-display text-3xl font-medium text-cream sm:text-4xl">
+            <h2 id="testimonials-heading" className="font-display text-3xl font-medium text-cream sm:text-4xl">
               Words from those who have sailed these waters
             </h2>
           </div>
-          <div className="grid gap-6 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-2">
-            {[
-              {
-                text: "“With his caring and attentive presence, Joe offered space for me to express emotions without needing to fix them. He helped me to remain curious about my experience and reconnect to my resilience and creativity, even in the face of unexpected challenges. His support made a huge difference in the way I was able to integrate lessons and changes into my life.”",
-                name: "Jyoti G.",
-                info: "She/Her - Portugal"
-              },
-              {
-                text: "\"I have worked with Joe for a few years and have always found him to be consistent, dependable, trustworthy, and knowledgeable. I have also always appreciated how calm, composed, perceptive, and level-headed he is. He is someone I would always turn to for help and support.\"",
-                name: "Sandy A.",
-                info: "She/Her - France"
-              }
-            ].map((testimonial, i) => (
+          <div role="region" aria-roledescription="carousel" aria-label="Client testimonials">
+            <div className="overflow-hidden">
               <div
-                key={i}
-                className="flex h-full flex-col rounded-xl bg-cream/10 p-8 backdrop-blur-sm"
+                className="flex transition-transform duration-500 ease-in-out motion-reduce:transition-none"
+                style={{ transform: `translateX(-${activePage * 100}%)` }}
               >
-                <p className="mb-6 flex-1 font-body text-base leading-relaxed text-cream/90 italic">
-                  {testimonial.text}
-                </p>
-                <div className="mt-auto">
-                  <p className="font-body text-sm font-semibold text-cream">{testimonial.name}</p>
-                  <p className="font-body text-xs text-cream/60">{testimonial.info}</p>
-                </div>
+                {testimonialPages.map((testimonials, pageIndex) => (
+                  <div
+                    key={pageIndex}
+                    role="group"
+                    aria-roledescription="slide"
+                    aria-label={`${pageIndex + 1} of ${pageCount}`}
+                    aria-hidden={activePage !== pageIndex}
+                    className="grid w-full shrink-0 grid-cols-1 gap-6 md:grid-cols-2"
+                  >
+                    {testimonials.map((testimonial) => (
+                      <div
+                        key={testimonial.name}
+                        className="flex h-full flex-col rounded-xl bg-cream/10 p-8 backdrop-blur-sm"
+                      >
+                        <p className="mb-6 flex-1 font-body text-base leading-relaxed text-cream/90 italic">
+                          {testimonial.text}
+                        </p>
+                        <div className="mt-auto">
+                          <p className="font-body text-sm font-semibold text-cream">{testimonial.name}</p>
+                          <p className="font-body text-xs text-cream/60">{testimonial.info}</p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                ))}
               </div>
-            ))}
+            </div>
+            <div className="mt-8 flex items-center justify-center gap-5">
+              <button
+                type="button"
+                onClick={showPreviousPage}
+                aria-label="Show previous testimonials"
+                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-cream/25 text-cream transition-colors hover:bg-cream/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ochre"
+              >
+                <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+              </button>
+              <div className="flex items-center gap-2">
+                {testimonialPages.map((_, pageIndex) => (
+                  <button
+                    key={pageIndex}
+                    type="button"
+                    onClick={() => setActivePage(pageIndex)}
+                    aria-label={`Show testimonial slide ${pageIndex + 1}`}
+                    aria-current={activePage === pageIndex ? "true" : undefined}
+                    className={`h-2.5 rounded-full transition-all focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ochre ${
+                      activePage === pageIndex ? "w-8 bg-ochre" : "w-2.5 bg-cream/30 hover:bg-cream/50"
+                    }`}
+                  />
+                ))}
+              </div>
+              <button
+                type="button"
+                onClick={showNextPage}
+                aria-label="Show next testimonials"
+                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-cream/25 text-cream transition-colors hover:bg-cream/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ochre"
+              >
+                <ChevronRight className="h-5 w-5" aria-hidden="true" />
+              </button>
+            </div>
+            <p className="sr-only" aria-live="polite">
+              Showing testimonials {activePage * 2 + 1} and {activePage * 2 + 2} of {pageCount * 2}
+            </p>
           </div>
         </div>
       </section>
