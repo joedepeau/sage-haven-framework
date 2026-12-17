@@ -38,14 +38,14 @@ const testimonialPages = [
   ],
   [
     {
-      text: "“Joe helped me turn insights into small, practical changes that felt manageable and genuinely my own. His grounded presence made it easier to slow down, listen to myself, and move forward with greater confidence.”",
-      name: "Elena M.",
-      info: "She/Her - Spain",
+      text: "“Working with Joe was such a healing process: powerful, gentle, and wise. If you know you want to reflect, change something, get in touch with your instinct, refind your joy, or reframe your approach, I highly recommend it.”",
+      name: "Kirstin S.",
+      info: "She/Her - United Kingdom",
     },
     {
-      text: "“Working with Joe gave me a clearer sense of direction and a kinder relationship with myself. I felt heard without being judged, and our sessions helped me build simple practices that continue to support me in everyday life.”",
-      name: "Daniel R.",
-      info: "He/Him - United Kingdom",
+      text: "“Working with Joe deepened my confidence in my own judgements about my microdosing experience. He really encouraged me to be curious and not to dismiss my thoughts or feelings, but listen to and work with them. I was able to see a new side to microdosing - stuck in thinking there were right or wrong ways, Joe helped me unlock a different version by asking me relevant questions that expanded my perspectives. I feel more comfortable than ever with my microdosing routines thanks to Joe's patience, enthusiasm, and encouragement.”",
+      name: "Wendy W.",
+      info: "They/Them - South Africa",
     },
   ],
 ];
