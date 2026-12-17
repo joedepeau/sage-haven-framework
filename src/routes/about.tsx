@@ -69,7 +69,7 @@ function AboutPage() {
                 </p>
                 <ul className="list-disc pl-5 space-y-1">
                   <li>Other members of the LGBTQ2SIA+ community</li>
-                  <li>People who have been diagnosed or identify as neurodivergent</li>
+                  <li>People who have experience with macrodose journeys and are interested in exploring microdosing more deeply</li>
                   <li>Tech workers and corporate warriors dealing with burnout or facing career challenges in today's evolving workplace environments</li>
                 </ul>
               </div>
